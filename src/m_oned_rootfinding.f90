@@ -147,7 +147,9 @@ contains
     integer               :: iter, flag
     logical               :: verbose_
 
-    verbose_ = merge(verbose, .false., present(verbose))
+
+    verbose_ = .false.
+    if (present(verbose)) verbose_ = verbose
 
     iter = 0
 
