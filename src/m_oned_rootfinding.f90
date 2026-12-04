@@ -94,7 +94,8 @@ contains
     integer               :: it
     logical               :: verbose_, converged
 
-    verbose_ = merge(verbose, .false., present(verbose))
+    verbose_ = .false.
+    if (present(verbose)) verbose_ = verbose
     maxStep_ = merge(maxStep, 1D100, present(maxStep))
 
     x_prev = x0
